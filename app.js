@@ -27,6 +27,21 @@ app.get('/privacidad', (req, res) => {
     res.render('privacidad');
 });
 
+// Ruta para la propuesta detallada de Reclutamiento
+app.get('/reclutamiento', (req, res) => {
+    res.render('reclutamiento');
+});
+
+// Ruta para la sección detallada de Asesoría Fiscal (Personas Físicas)
+app.get('/asesoria-fiscal', (req, res) => {
+    res.render('asesoria');
+});
+
+// Ruta para la sección independiente de Quiénes Somos / Nosotros
+app.get('/nosotros', (req, res) => {
+    res.render('nosotros');
+});
+
 // Ruta POST: Procesar contacto de Empresas (Reclutamiento)
 app.post('/contacto-empresa', (req, res) => {
     // Capturamos las variables del formulario
@@ -42,7 +57,7 @@ app.post('/contacto-empresa', (req, res) => {
 
     // Volvemos a renderizar la landing pero pasándole el mensaje de éxito
     res.render('index', { 
-        mensajeExito: '¡Solicitud de convenio enviada con éxito! Un asesor de Count Leader se pondrá en contacto contigo a la brevedad.' 
+        mensajeExito: '¡Solicitud de convenio enviada con éxito! Un asesor de Cont Leader se pondrá en contacto contigo a la brevedad.' 
     });
 });
 
