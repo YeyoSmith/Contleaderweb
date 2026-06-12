@@ -1,0 +1,88 @@
+<%- include('partials/header') %>
+
+<main>
+    <% if (typeof mensajeExito !== 'undefined') { %>
+        <div style="background-color: #d4edda; color: #155724; padding: 20px; text-align: center; max-width: 1200px; margin: 20px auto; border-radius: 5px; border: 1px solid #c3e6cb; font-weight: bold;">
+            <%= mensajeExito %>
+        </div>
+    <% } %>
+
+    <section id="inicio">
+        <h1>Impulsamos el crecimiento de tu negocio y tus finanzas</h1>
+        <p>Soluciones estratégicas en reclutamiento externo y asesoría fiscal para personas físicas. Respaldados por Heza Consultoría.</p>
+        <a href="#contacto" class="btn-principal">Contratar Servicio / Asesoría</a>
+    </section>
+
+    <section id="servicios-empresas">
+        <h2>Reclutamiento Externo por Convenio</h2>
+        <p>Nos encargamos del filtro, entrevistas y evaluaciones. Tú solo eliges al candidato ideal.</p>
+        <div class="pasos-flujo">
+            <div class="paso">1. Convenio y Recepción de Vacante</div>
+            <div class="paso">2. Filtro y Entrevistas por Count Leader</div>
+            <div class="paso">3. Reporte de Observaciones a tu Empresa</div>
+            <div class="paso">4. Filtro Final y Contratación</div>
+        </div>
+    </section>
+
+    <section id="servicios-fisicas">
+        <h2>Soluciones Fiscales para Personas Físicas</h2>
+        <p>Mantén tus impuestos al día y sin complicaciones con el SAT.</p>
+        <ul>
+            <li>Declaraciones anuales y provisionales</li>
+            <li>Regularización de ejercicios fiscales anteriores</li>
+            <li>Asesoría en RESICO, Sueldos y Salarios, Actividad Profesional</li>
+        </ul>
+    </section>
+
+    <section id="nosotros">
+        <h2>¿Por qué confiar en Cont Leader?</h2>
+        <p>Somos una empresa filial de <strong>Heza Consultoría</strong>, compartiendo los mismos estándares de calidad, ética y profesionalismo en el manejo de capital humano y servicios contables.</p>
+    </section>
+
+    <section id="contacto">
+        <h2>Ponte en contacto con nosotros</h2>
+        <p>Selecciona el servicio que necesitas para agendar una reunión o negociación.</p>
+
+        <div class="formularios-container">
+            <div class="form-box">
+                <h3>¿Buscas Talento? (Empresas)</h3>
+                <form action="/contacto-empresa" method="POST">
+                    <label for="nombre_empresa">Nombre Completo</label>
+                    <input type="text" id="nombre_empresa" name="nombre" required>
+
+                    <label for="empresa_cliente">Empresa</label>
+                    <input type="text" id="empresa_cliente" name="empresa" required>
+
+                    <label for="correo_empresa">Correo Corporativo</label>
+                    <input type="email" id="correo_empresa" name="correo" required>
+
+                    <label for="mensaje_empresa">¿Qué perfiles o vacantes necesitas cubrir?</label>
+                    <textarea id="mensaje_empresa" name="mensaje" rows="4" required></textarea>
+
+                    <button type="submit">Solicitar Convenio</button>
+                </form>
+            </div>
+
+            <div class="form-box">
+                <h3>¿Necesitas Asesoría Fiscal? (Personas Físicas)</h3>
+                <form action="/contacto-fisica" method="POST">
+                    <label for="nombre_fisica">Nombre Completo</label>
+                    <input type="text" id="nombre_fisica" name="nombre" required>
+
+                    <label for="correo_fisica">Correo Electrónico</label>
+                    <input type="email" id="correo_fisica" name="correo" required>
+
+                    <label for="regimen_fisica">Régimen Fiscal (Si lo conoces)</label>
+                    <input type="text" id="regimen_fisica" name="regimen" placeholder="Ej. RESICO, Sueldos y Salarios...">
+
+                    <label for="mensaje_fisica">Cuéntanos tu situación o duda actual</label>
+                    <textarea id="mensaje_fisica" name="mensaje" rows="4" required></textarea>
+
+                    <button type="submit">Solicitar Asesoría</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<%- include('partials/footer') %>
