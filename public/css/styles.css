@@ -83,6 +83,21 @@ nav ul li a:hover {
     color: var(--color-turquesa);
 }
 
+/* Ocultar botón hamburguesa en pantallas grandes */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--color-morado);
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.3s;
+}
+
+.hamburger:hover {
+    color: var(--color-turquesa);
+}
 /* ==========================================
    HERO SECTION (INICIO) CON COLOR Y PATRÓN
    ========================================== */
@@ -360,6 +375,50 @@ section {
     color: #888888;
 }
 
+/* Estilos para el Checkbox de Aviso de Privacidad */
+.privacy-checkbox-container {
+    display: flex;
+    align-items: flex-start; /* Alinea al inicio por si el texto se va a dos renglones en móvil */
+    gap: 10px;
+    margin-bottom: 22px; /* Mismo margen que los demás inputs para mantener simetría */
+    text-align: left;
+}
+
+/* Forzar que el cuadro del check no se deforme e ignore estilos heredados de otros inputs */
+.privacy-checkbox-container input[type="checkbox"] {
+    width: auto !important;
+    margin: 4px 0 0 0 !important;
+    cursor: pointer;
+    transform: scale(1.1); /* Lo hace ligeramente más amigable para pantallas táctiles */
+}
+
+/* Estilo del texto que acompaña al check */
+.label-privacy {
+    display: inline !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #555555 !important;
+    line-height: 1.4 !important;
+    cursor: pointer;
+    margin: 0 !important;
+}
+
+/* Enlace hacia la página de privacidad */
+.label-privacy a {
+    color: var(--color-morado);
+    text-decoration: underline;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.form-fisica .label-privacy a {
+    color: var(--color-turquesa); /* Variante de color para hacer juego con el flujo de Persona Física */
+}
+
+.label-privacy a:hover {
+    color: var(--color-oscuro);
+}
+
 form label {
     display: block;
     margin-bottom: 8px;
@@ -576,17 +635,65 @@ footer {
 /* Pantallas Estándar (Menos de 768px) */
 @media (max-width: 768px) {
     nav {
-        flex-direction: column;
-        gap: 15px;
-        padding: 15px;
+        display: flex;
+        flex-direction: row; /* Fuerza a que el logo y la hamburguesa queden en la misma línea */
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        width: 100%;
+        position: relative;
     }
 
-    nav ul {
-        padding-left: 0;
+    /* Mostrar el botón hamburguesa bien alineado */
+    .hamburger {
+        display: block !important; /* Asegura que aparezca */
+        z-index: 1001;
+        background: none;
+        border: none;
+        font-size: 24px;
+        color: var(--color-turquesa); /* El color turquesa de tu marca */
+        cursor: pointer;
     }
 
-    nav ul li {
-        margin: 0 10px;
+    /* CORREGIDO: Forzamos a la lista a comportarse como cortina oculta */
+    .nav-menu {
+        display: flex !important; /* Evita que colapse en navegadores viejos */
+        position: fixed !important;
+        left: 0;
+        top: -100vh; /* Lo manda completamente hacia arriba, fuera de la pantalla visible */
+        flex-direction: column !important; /* Alineación vertical limpia */
+        background-color: #ffffff;
+        width: 100%;
+        height: auto;
+        max-height: 85vh; /* Evita que el menú sea más grande que la pantalla */
+        overflow-y: auto;
+        text-align: center;
+        gap: 20px;
+        padding: 40px 0 30px 0 !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        transition: top 0.4s ease-in-out; /* Animación suave al bajar */
+        z-index: 1000;
+        margin: 0 !important; /* Elimina cualquier margen heredado de PC */
+    }
+
+    /* Limpieza de los elementos de la lista en móvil */
+    .nav-menu li {
+        margin: 0 !important; /* Quita el margen izquierdo de 20px que tenía en PC */
+        width: 100%;
+    }
+
+    .nav-menu li a {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--color-oscuro) !important;
+        display: block;
+        padding: 10px 0;
+        width: 100%;
+    }
+
+    /* CLASE ACTIVA: Cuando JS agregue 'active', la cortina bajará */
+    .nav-menu.active {
+        top: 60px !important; /* Baja y se posiciona justo debajo del header fijo */
     }
 
     /* Adaptación del Hero en tablet/móvil */
@@ -637,7 +744,7 @@ footer {
         align-items: center;
         text-align: center;
     }
-}
+} /* Esta es la única llave que debe cerrar TODA la Media Query al final */
 
 /* Pantallas Pequeñas (Celulares - Menos de 480px) */
 @media (max-width: 480px) {

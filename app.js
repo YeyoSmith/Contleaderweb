@@ -42,6 +42,11 @@ app.get('/nosotros', (req, res) => {
     res.render('nosotros');
 });
 
+// Ruta independiente para la página de Contacto
+app.get('/contacto', (req, res) => {
+    res.render('contacto');
+});
+
 // Ruta POST: Procesar contacto de Empresas (Reclutamiento)
 app.post('/contacto-empresa', (req, res) => {
     // Capturamos las variables del formulario
@@ -57,7 +62,7 @@ app.post('/contacto-empresa', (req, res) => {
 
     // Volvemos a renderizar la landing pero pasándole el mensaje de éxito
     res.render('index', { 
-        mensajeExito: '¡Solicitud de convenio enviada con éxito! Un asesor de Cont Leader se pondrá en contacto contigo a la brevedad.' 
+        mensajeExito: '¡Solicitud de convenio enviada con éxito! Un asesor de Cont-Leader se pondrá en contacto contigo a la brevedad.' 
     });
 });
 

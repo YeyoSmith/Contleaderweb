@@ -1,0 +1,126 @@
+<%- include('partials/header') %>
+
+<main style="max-width: 1200px; margin: 130px auto 60px auto; padding: 0 20px; font-family: sans-serif;">
+    
+    <div style="text-align: center; margin-bottom: 50px;">
+        <span style="color: var(--color-morado); font-weight: bold; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Canales de Atención</span>
+        <h1 style="font-size: 36px; color: var(--color-oscuro); margin-top: 5px; font-weight: 800;">Ponte en contacto con nosotros</h1>
+        <p style="font-size: 16px; color: #666; max-width: 600px; margin: 10px auto 0 auto; line-height: 1.5;">
+            Selecciona el sector que necesitas para agendar una reunión o escríbenos directamente a través de nuestros medios oficiales.
+        </p>
+    </div>
+
+    <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+        
+        <div style="flex: 1; min-width: 300px; max-width: 400px;">
+            <div style="background-color: var(--color-blanco); padding: 35px; border-radius: 12px; box-shadow: 0 10px 30px rgba(43, 54, 65, 0.05); border-left: 5px solid var(--color-morado); position: sticky; top: 120px;">
+                <h3 style="margin-top: 0; font-size: 22px; color: var(--color-oscuro); font-weight: 700; margin-bottom: 25px; border-bottom: 2px solid #f1f3f5; padding-bottom: 15px;">
+                    Atención Directa
+                </h3>
+                
+                <div style="display: flex; gap: 15px; margin-bottom: 25px; align-items: flex-start;">
+                    <div style="background: rgba(116, 82, 180, 0.1); color: var(--color-morado); padding: 10px; border-radius: 8px; font-size: 18px; font-weight: bold; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        📍
+                    </div>
+                    <div>
+                        <h4 style="margin: 0 0 5px 0; font-size: 15px; color: var(--color-oscuro); font-weight: 600;">Ubicación Oficina</h4>
+                        <p style="margin: 0; font-size: 14px; color: #555; line-height: 1.4;">Calle la noche 2586, <br>Jardines del Bosque, <br>Guadalajara, Jalisco.</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 15px; margin-bottom: 25px; align-items: flex-start;">
+                    <div style="background: rgba(0, 143, 143, 0.1); color: var(--color-turquesa); padding: 10px; border-radius: 8px; font-size: 18px; font-weight: bold; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        📞
+                    </div>
+                    <div>
+                        <h4 style="margin: 0 0 5px 0; font-size: 15px; color: var(--color-oscuro); font-weight: 600;">Teléfono / WhatsApp</h4>
+                        <p style="margin: 0; font-size: 14px; color: #555;">
+                            <a href="tel:3333305376" style="color: var(--color-turquesa); text-decoration: none; font-weight: 600;">33 3330 5376</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 15px; margin-bottom: 10px; align-items: flex-start;">
+                    <div style="background: rgba(116, 82, 180, 0.1); color: var(--color-morado); padding: 10px; border-radius: 8px; font-size: 18px; font-weight: bold; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        ✉️
+                    </div>
+                    <div>
+                        <h4 style="margin: 0 0 5px 0; font-size: 15px; color: var(--color-oscuro); font-weight: 600;">Correo Electrónico</h4>
+                        <p style="margin: 0; font-size: 14px; color: #555; word-break: break-all;">
+                            <a href="mailto:contleader.admon@gmail.com" style="color: var(--color-morado); text-decoration: none; font-weight: 600;">contleader.admon@gmail.com</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="flex: 2; min-width: 320px;">
+            <div class="formularios-container" style="margin-top: 0; gap: 30px;">
+                
+                <div class="form-box form-empresa" style="margin-bottom: 30px;">
+                    <h3>¿Buscas Talento? <span class="tag-box">(Empresas)</span></h3>
+                    <form action="/contacto-empresa" method="POST">
+                        <label for="nombre_empresa">Nombre Completo</label>
+                        <input type="text" id="nombre_empresa" name="nombre" required placeholder="Ej. Carlos Mendoza">
+
+                        <label for="empresa_cliente">Empresa</label>
+                        <input type="text" id="empresa_cliente" name="empresa" required placeholder="Ej. Industrias México S.A.">
+
+                        <label for="correo_empresa">Correo Corporativo</label>
+                        <input type="email" id="correo_empresa" name="correo" required placeholder="carlos.mendoza@empresa.com">
+
+                        <label for="telefono_empresa">Teléfono de Contacto</label>
+                        <input type="tel" id="telefono_empresa" name="telefono" required placeholder="Ej. 33 1234 5678">
+
+                        <label for="mensaje_empresa">¿Qué perfiles o vacantes necesitas cubrir?</label>
+                        <textarea id="mensaje_empresa" name="mensaje" rows="4" required placeholder="Describe brevemente los puestos, requerimientos o el número de vacantes..."></textarea>
+
+                        <!-- NUEVO: Checkbox de Términos y Aviso de Privacidad -->
+                        <div class="privacy-checkbox-container">
+                            <input type="checkbox" id="acepta_privacidad_empresa" name="acepta_privacidad" required>
+                            <label for="acepta_privacidad_empresa" class="label-privacy">
+                                Acepto los términos y condiciones y el <a href="/privacidad" target="_blank">Aviso de Privacidad</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-submit-empresa">Solicitar Convenio</button>
+                    </form>
+                </div>
+
+                <div class="form-box form-fisica">
+                    <h3>¿Necesitas Asesoría? <span class="tag-box">(Personas Físicas)</span></h3>
+                    <form action="/contacto-fisica" method="POST">
+                        <label for="nombre_fisica">Nombre Completo</label>
+                        <input type="text" id="nombre_fisica" name="nombre" required placeholder="Ej. Ana María Rodríguez">
+
+                        <label for="correo_fisica">Correo Electrónico</label>
+                        <input type="email" id="correo_fisica" name="correo" required placeholder="ana.rodriguez@gmail.com">
+
+                        <label for="telefono_fisica">Teléfono de Contacto</label>
+                        <input type="tel" id="telefono_fisica" name="telefono" required placeholder="Ej. 33 1234 5678">
+
+                        <label for="regimen_fisica">Régimen Fiscal <span class="opcional">(Si lo conoces)</span></label>
+                        <input type="text" id="regimen_fisica" name="regimen" placeholder="Ej. RESICO, Sueldos y Salarios, PFAE...">
+
+                        <label for="mensaje_fisica">Cuéntanos tu situación o duda actual</label>
+                        <textarea id="mensaje_fisica" name="mensaje" rows="4" required placeholder="Ej. Necesito ponerme al corriente con mis declaraciones mensuales del SAT o tengo dudas sobre deducciones..."></textarea>
+
+                        <!-- NUEVO: Checkbox de Términos y Aviso de Privacidad -->
+                        <div class="privacy-checkbox-container">
+                            <input type="checkbox" id="acepta_privacidad_fisica" name="acepta_privacidad" required>
+                            <label for="acepta_privacidad_fisica" class="label-privacy">
+                                Acepto los términos y condiciones y el <a href="/privacidad" target="_blank">Aviso de Privacidad</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-submit-fisica">Solicitar Asesoría</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<%- include('partials/footer') %>
