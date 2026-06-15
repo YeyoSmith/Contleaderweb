@@ -10,6 +10,12 @@
         </p>
     </div>
 
+    <% if (typeof mensajeExito !== 'undefined' && mensajeExito) { %>
+        <div style="background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; padding: 18px; border-radius: 8px; max-width: 800px; margin: -20px auto 40px auto; text-align: center; font-weight: 600; font-size: 15px; box-shadow: 0 4px 12px rgba(21, 87, 36, 0.08); animation: fadeIn 0.5s ease;">
+            🚀 <%= mensajeExito %>
+        </div>
+    <% } %>
+
     <div style="display: flex; gap: 40px; flex-wrap: wrap;">
         
         <div style="flex: 1; min-width: 300px; max-width: 400px;">
@@ -75,7 +81,6 @@
                         <label for="mensaje_empresa">¿Qué perfiles o vacantes necesitas cubrir?</label>
                         <textarea id="mensaje_empresa" name="mensaje" rows="4" required placeholder="Describe brevemente los puestos, requerimientos o el número de vacantes..."></textarea>
 
-                        <!-- NUEVO: Checkbox de Términos y Aviso de Privacidad -->
                         <div class="privacy-checkbox-container">
                             <input type="checkbox" id="acepta_privacidad_empresa" name="acepta_privacidad" required>
                             <label for="acepta_privacidad_empresa" class="label-privacy">
@@ -105,7 +110,6 @@
                         <label for="mensaje_fisica">Cuéntanos tu situación o duda actual</label>
                         <textarea id="mensaje_fisica" name="mensaje" rows="4" required placeholder="Ej. Necesito ponerme al corriente con mis declaraciones mensuales del SAT o tengo dudas sobre deducciones..."></textarea>
 
-                        <!-- NUEVO: Checkbox de Términos y Aviso de Privacidad -->
                         <div class="privacy-checkbox-container">
                             <input type="checkbox" id="acepta_privacidad_fisica" name="acepta_privacidad" required>
                             <label for="acepta_privacidad_fisica" class="label-privacy">
